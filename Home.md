@@ -1,4 +1,4 @@
-Welcome to **StoryLine** framework used to create subsystem and system tests.
+Welcome to **StoryLine** framework used to create integration tests.
 
 This wiki is the main source of documentation for developers working with (or contributing to) the **StorLine** project.
 
