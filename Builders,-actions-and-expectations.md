@@ -34,7 +34,7 @@ It's recommended to implement action builders which perform configuration using 
 ```
     .Performs<Action1>()
 ```
-It could happen the action builder needs to use artifacts created on previous steps to create actions. To perform this kind of configuration overloaded methods `HasPerformed<TArtifactBuilder, TArtifact1, ...>` and `Performed<TArtifactBuilder, TArtifact,...)` can be used. It's allowed to use up to three artifacts to define action. Here is example of such configuration:
+It could happen the action builder needs to use artifacts created on previous steps to create actions. To perform this kind of configuration overloaded methods `HasPerformed<TArtifactBuilder, TArtifact1, ...>` and `Performs<TArtifactBuilder, TArtifact,...)` can be used. It's allowed to use up to three artifacts to define action. Here is example of such configuration:
 ```c#
             Scenario.New()
                 .Given()
@@ -50,3 +50,4 @@ It could happen the action builder needs to use artifacts created on previous st
                 .Run();
 ```
 Action builder named `HttpRequest' uses artifact of type `TransactionDocument` which matches filter expression `x => x.TransactionId = 123`. Artifact search is performed against current actor.
+**NOTE**: HasPerformed and Performs actions uses the same action builders and have the same purpose and semantics.
