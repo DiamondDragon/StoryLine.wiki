@@ -2,8 +2,8 @@ This page contains instruction required to install and configure **StoryLine** a
 
 ## Install NuGet packages
 Two NuGet packages needs to be installed in order to implement test scenarios for REST service:
-1. Core functionality which is located in [StoryLine](https://www.nuget.org/packages/StoryLine/) package
-2. REST-specific actions and expectations which can be found in [StoryLine.Rest](https://www.nuget.org/packages/StoryLine.Rest/)
+1. [StoryLine](https://www.nuget.org/packages/StoryLine/) package which contains core functionality of framework.
+2. [StoryLine.Rest](https://www.nuget.org/packages/StoryLine.Rest/) package which contains REST-specific actions and expectations.
 
 ## Set global settings
 **StoryLine** package doesn't require any configuration. The only configuration is required for **StoryLine.Rest**. The following lines must be executed **once** for your test pack execution. 
