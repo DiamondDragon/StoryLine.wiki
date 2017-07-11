@@ -24,3 +24,9 @@ Contact is defined as follows:
         IAction Build();
     }
 ```
+It's recommended to implement action builders which perform configuration using fluent syntax. Here is example of `HttpRequest` action: 
+```c#
+    .Performs<HttpRequest>(x => x
+        .Method("GET")
+        .Url("/swagger/ui/index.html"))
+```
