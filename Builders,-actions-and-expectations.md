@@ -50,4 +50,5 @@ It could happen the action builder needs to use artifacts created on previous st
                 .Run();
 ```
 Action builder named `HttpRequest' uses artifact of type `TransactionDocument` which matches filter expression `x => x.TransactionId = 123`. Artifact search is performed against current actor.
+
 **NOTE**: HasPerformed and Performs actions uses the same action builders and have the same purpose and semantics.
