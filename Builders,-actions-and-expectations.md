@@ -12,7 +12,7 @@ Action is defined by the following contract:
     }
 ```
 This any logic which may be executed against the provided actor. This action may use or may not use artifacts which can be located in artifacts collection of actor. Typical action may also add one or many artifacts which can be results of action execution.
-*NOTE*: It's recommended to put action execution results into actor's artifact collection. This approach allows further actions to be build using these artifacts.
+**NOTE**: It's recommended to put action execution results into actor's artifact collection. This approach allows further actions to be build using these artifacts.
 ## Action builders
 Action build is class which provides convenient interface for action definition. In order to create action builder the following needs to be done:
 * Artifact builder must have constructor without parameters.
@@ -30,8 +30,23 @@ It's recommended to implement action builders which perform configuration using 
         .Method("GET")
         .Url("/swagger/ui/index.html"))
 ```
-*NOTE*: Configuration of action builder is optional. So the following syntax is also valid:
+**NOTE**: Configuration of action builder is optional. So the following syntax is also valid:
 ```
     .Performs<Action1>()
 ```
-It could happen the action builder needs to use artifacts created on previous steps to create actions. To perform this kind of configuration overloaded methods `HasPerformed<TArtifactBuilder, TArtifact1, ...>` and `Performed<TArtifactBuilder, TArtifact,...)` can be used. 
+It could happen the action builder needs to use artifacts created on previous steps to create actions. To perform this kind of configuration overloaded methods `HasPerformed<TArtifactBuilder, TArtifact1, ...>` and `Performed<TArtifactBuilder, TArtifact,...)` can be used. It's allowed to use up to three artifacts to define action. Here is example of such configuration:
+```c#
+            Scenario.New()
+                .Given()
+                    .HasPerformed<CreateTransaction>()
+                .When()
+                    .Performs<HttpRequest, TransactionDocument>((x, t) => x
+                        .Method("GET")
+                        .Url($"/v1/transactions/{t.Id}"),
+                        x => x.TransactionId = 123)
+                .Then()
+                    .Expects<HttpResponse>(x => x
+                        .Status(HttpStatusCode.OK))
+                .Run();
+```
+Action builder named `HttpRequest' uses artifact of type `TransactionDocument` which matches filter expression `x => x.TransactionId = 123`. Artifact search is performed against current actor.
