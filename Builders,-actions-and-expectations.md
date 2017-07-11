@@ -13,3 +13,14 @@ Action is defined by the following contract:
 ```
 This any logic which may be executed against the provided actor. This action may use or may not use artifacts which can be located in artifacts collection of actor. Typical action may also add one or many artifacts which can be results of action execution.
 *NOTE*: It's recommended to put action execution results into actor's artifact collection. This approach allows further actions to be build using these artifacts.
+## Action builders
+Action build is class which provides convenient interface for action definition. In order to create action builder the following needs to be done:
+* Artifact builder must have constructor without parameters.
+* `IActionBuilder` contract must be implemented.
+Contact is defined as follows:
+```c#
+    public interface IActionBuilder
+    {
+        IAction Build();
+    }
+```
