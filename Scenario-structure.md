@@ -1,7 +1,7 @@
 Scenario consists of the following main constructs:
-* **Given** block which describes setup (e.g. preparation) actions which needs to happen.
-* **When** block which describes actions which perform actions to test.
-* **Then** block which describes expected outcome of test scenario.
+* **Given** block defines setup (e.g. preparation) actions which needs to happen.
+* **When** block defines actions which perform actions to test.
+* **Then** block defines expected outcome of test scenario.
 * **Run** block define execution policy of scenario and invokes actions and expectations.
 Here is example of REST service test scenario:
 ```c#
