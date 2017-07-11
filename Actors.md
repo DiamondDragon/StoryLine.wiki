@@ -28,6 +28,7 @@ Each of the following methods has overload which allows to change current actor:
 * `Given()`
 * `When()`
 * `Then()`
+
 Here is example which define scenario for two actors:
 ```c#
             Scenario.New()
@@ -47,4 +48,22 @@ Here is example which define scenario for two actors:
                         .Status(HttpStatusCode.OK))
                 .Run();
 ```
-In this scenario **actor1** creates document and **actor2** retrieves list of all documents. Expectations are executed against actor specified in `Then()` method.
+In this scenario **actor1** creates document and **actor2** retrieves list of all documents. Expectations are executed against actor specified in `Then()` method. 
+**IMPORTANT**: Only artifacts of current actor can be used to construct actions and expectations. 
+## Inheritance of current actor
+Let's review the following example:
+            Scenario.New()
+                .Given(actor1)
+                    .Performs<Action1>(..)
+                    .Performs<Action2>(..)
+                .When()
+                    .Performs<Action3>(..)
+                .When(actor2)
+                    .Performs<Action4>(..)
+                .Then()
+                    .Expects<Expectation1>(..)
+                .Run();
+There is no need to specify current actor for each invocation of `Given()`, `When()`, `Then()` methods. If actor is not specified previously defined current actor is used (or default one). In suggested examples the following happens:
+* Actions `Action1`, `Action2` and `Action3` are executed against `actor1`.
+* Action `Action4` and expectation `Expectation1` are executed against `actor2`.
+This example illustrates inheritance of current actor.
