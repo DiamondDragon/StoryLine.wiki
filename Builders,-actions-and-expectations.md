@@ -30,3 +30,8 @@ It's recommended to implement action builders which perform configuration using 
         .Method("GET")
         .Url("/swagger/ui/index.html"))
 ```
+*NOTE*: Configuration of action builder is optional. So the following syntax is also valid:
+```
+    .Performs<Action1>()
+```
+It could happen the action builder needs to use artifacts created on previous steps to create actions. To perform this kind of configuration overloaded methods `HasPerformed<TArtifactBuilder, TArtifact1, ...>` and `Performed<TArtifactBuilder, TArtifact,...)` can be used. 
