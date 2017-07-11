@@ -23,3 +23,28 @@ So collection can do the following:
 * Getting **last** artifact of type `T` added to collection and matching specified predicate. If predicate is not provided last artifact of type `T` is returned. It no artifact found `default(T)` value is returned.
 * Getting all artifacts of type `T` matching provided predicate. If no predicate is provided all items of type `T` are returned. Items are sorted in reverse order of how they were added. E.g. latest added items is going to be first item of returned result.
 * Clearing artifact collection. All artifacts in artifact collection are removed.
+## Setting current actor
+Each of the following methods has overload which allows to change current actor:
+* `Given()`
+* `When()`
+* `Then()`
+Here is example which define scenario for two actors:
+```c#
+            Scenario.New()
+                .Given(actor1)
+                    .Performs<HttpRequest>(x => x
+                        .Method("POST")
+                        .Url("/v1/documents"))
+                .When(actor2)
+                    .Performs<HttpRequest>(x => x
+                        .Method("GET")
+                        .Url("/v1/documents"))
+                .Then(actor1)
+                    .Expects<HttpResponse>(x => x
+                        .Status(HttpStatusCode.OK))
+                .Then(actor2)
+                    .Expects<HttpResponse>(x => x
+                        .Status(HttpStatusCode.OK))
+                .Run();
+```
+In this scenario **actor1** creates document and **actor2** retrieves list of all documents. Expectations are executed against actor specified in `Then()` method.
