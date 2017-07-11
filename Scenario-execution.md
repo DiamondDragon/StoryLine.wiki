@@ -21,3 +21,4 @@ for (var i = 0; i < attemptsCount; i++)
 }
 
 ```
+Artifact collection is cleaned by default to avoid issues related to actions based on results of other actions executed in the same scenario.
