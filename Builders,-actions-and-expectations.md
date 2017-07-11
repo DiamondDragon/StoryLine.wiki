@@ -52,3 +52,29 @@ It could happen the action builder needs to use artifacts created on previous st
 Action builder named `HttpRequest' uses artifact of type `TransactionDocument` which matches filter expression `x => x.TransactionId = 123`. Artifact search is performed against current actor.
 
 **NOTE**: HasPerformed and Performs actions uses the same action builders and have the same purpose and semantics.
+
+## Expectations
+Expectations define conditions which are executed against artifacts of current actor. Contract of expectation is defined as follows:
+```c#
+    public interface IExpectation
+    {
+        void Validate(IActor actor);
+    }
+```
+If expectation is not satisfied `ExpectationException` must be thrown by implementation of this interface. **IMPORTANT**: Expectations must not modify collection of actor's artifacts.
+## Expectation builders
+Expectation builders are very similar to action builders. They have the same usage semantics and features. Expectation builder implementation must meet the following conditions:
+* Class must have constructor without parameters
+* Class must implement `IExpectationBuilder` interface.
+`IExpectationBuilder` interface is defined as follows:
+```c#
+    public interface IExpectationBuilder
+    {
+        IExpectation Build();
+    }
+```
+It's recommended to perform configuration of expectation builder using fluent syntax. 
+The following features are supported by expectation builders:
+* Execution of expectations against current actor
+* Ability to use up to three artifacts to configure expectation builder
+* Ability to apply filter for artifacts used to configure expectation
