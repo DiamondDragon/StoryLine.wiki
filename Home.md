@@ -1,4 +1,4 @@
-Welcome to **StoryLine** framework used to create integration tests.
+Welcome to **StoryLine** framework used to create integration tests. This testing framework is created using .NET Core platform but it can be also used by .NET Framework too.
 
 This wiki is the main source of documentation for developers working with (or contributing to) the **StorLine** project.
 
