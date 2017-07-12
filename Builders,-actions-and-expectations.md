@@ -61,7 +61,9 @@ Expectations define conditions which are executed against artifacts of current a
         void Validate(IActor actor);
     }
 ```
-If expectation is not satisfied `ExpectationException` must be thrown by implementation of this interface. **IMPORTANT**: Expectations must not modify collection of actor's artifacts.
+If expectation is not satisfied `ExpectationException` must be thrown by implementation of this interface.
+
+**IMPORTANT**: Expectations must not modify collection of actor's artifacts.
 ## Expectation builders
 Expectation builders are very similar to action builders. They have the same usage semantics and features. Expectation builder implementation must meet the following conditions:
 * Class must have constructor without parameters
